@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diabetes Prediction Tool</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="page">
+
+    <header class="masthead">
+        <div>
+            <h1 class="logo">Diabetes <span>Prediction</span></h1>
+            <p class="eyebrow">Machine learning health assessment</p>
+        </div>
+
+        <p class="badge">Logistic Regression · 500 patient records</p>
+    </header>
+
+    <main class="layout">
+
+        <!-- Patient information -->
+        <section class="panel" aria-labelledby="chart-title">
+
+            <h2 id="chart-title" class="panel__title">Patient Information</h2>
+
+            <p class="panel__hint">
+                Adjust the measurements and select the relevant background information.
+            </p>
+
+            <form id="predictionForm">
+
+                <h3 class="group-title">Measurements</h3>
+
+                <div class="grid">
+
+                    <div class="slider">
+                        <div class="slider__head">
+                            <label for="Age">Age</label>
+                            <output class="slider__value" id="age-value">35</output>
+                        </div>
+                        <input type="range" id="Age" min="1" max="100" value="35">
+                    </div>
+
+                    <div class="slider">
+                        <div class="slider__head">
+                            <label for="BMI">Body Mass Index (BMI)</label>
+                            <output class="slider__value" id="bmi-value">25</output>
+                        </div>
+                        <input type="range" id="BMI" min="10" max="60" step="0.1" value="25">
+                    </div>
+
+                    <div class="slider">
+                        <div class="slider__head">
+                            <label for="glucose">Fasting Glucose</label>
+                            <output class="slider__value" id="glucose-value">100</output>
+                        </div>
+                        <input type="range" id="glucose" min="50" max="300" value="100">
+                        <small>mg/dL</small>
+                    </div>
+
+                    <div class="slider">
+                        <div class="slider__head">
+                            <label for="hba1c">HbA1c</label>
+                            <output class="slider__value" id="hba1c-value">5.5</output>
+                        </div>
+                        <input type="range" id="hba1c" min="3" max="15" step="0.1" value="5.5">
+                        <small>%</small>
+                    </div>
+
+                    <div class="slider">
+                        <div class="slider__head">
+                            <label for="systolic">Systolic Blood Pressure</label>
+                            <output class="slider__value" id="systolic-value">120</output>
+                        </div>
+                        <input type="range" id="systolic" min="70" max="220" value="120">
+                        <small>mmHg</small>
+                    </div>
+
+                    <div class="slider">
+                        <div class="slider__head">
+                            <label for="diastolic">Diastolic Blood Pressure</label>
+                            <output class="slider__value" id="diastolic-value">80</output>
+                        </div>
+                        <input type="range" id="diastolic" min="40" max="140" value="80">
+                        <small>mmHg</small>
+                    </div>
+
+                </div>
+
+                <h3 class="group-title">Background Information</h3>
+
+                <div class="grid">
+
+                    <fieldset class="choice">
+                        <legend>Sex</legend>
+                        <div class="choice__options">
+                            <label>
+                                <input type="radio" name="Sex" value="Female" checked>
+                                <span>Female</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="Sex" value="Male">
+                                <span>Male</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="choice">
+                        <legend>Family History</legend>
+                        <div class="choice__options">
+                            <label>
+                                <input type="radio" name="Family_History" value="No" checked>
+                                <span>No</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="Family_History" value="Yes">
+                                <span>Yes</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="choice">
+                        <legend>Physical Activity</legend>
+                        <div class="choice__options">
+                            <label>
+                                <input type="radio" name="Physical_Activity" value="Low">
+                                <span>Low</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="Physical_Activity" value="Moderate" checked>
+                                <span>Moderate</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="Physical_Activity" value="High">
+                                <span>High</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="choice">
+                        <legend>Smoking Status</legend>
+                        <div class="choice__options">
+                            <label>
+                                <input type="radio" name="Smoking_Status" value="Never" checked>
+                                <span>Never</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="Smoking_Status" value="Former">
+                                <span>Former</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="Smoking_Status" value="Current">
+                                <span>Current</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                </div>
+
+                <div class="form-actions">
+
+    <button type="submit" id="predictButton">
+        Predict
+    </button>
+
+    <button type="button" id="resetButton">
+        Reset
+    </button>
+
+</div>
+
+            </form>
+        </section>
+
+        <!-- Results -->
+        <div class="results">
+
+            <section class="panel" aria-labelledby="risk-title" aria-live="polite">
+
+                <h2 id="risk-title" class="panel__title">Model Prediction</h2>
+
+                <div class="risk">
+                    <p class="risk__value" id="risk-value">--</p>
+                    <p class="verdict" id="verdict" hidden></p>
+                </div>
+
+                <p class="risk__message" id="risk-message">
+                    Enter patient information and select Predict.
+                </p>
+
+                <p class="error" id="error" role="alert" hidden></p>
+
+                <div class="strip" aria-hidden="true">
+                    <span class="strip__tick">
+                        <span class="strip__tick-label">50%</span>
+                    </span>
+                    <span class="strip__marker" id="marker"></span>
+                </div>
+
+                <div class="strip__scale">
+                    <span>0%</span>
+                    <span>25%</span>
+                    <span>50%</span>
+                    <span>75%</span>
+                    <span>100%</span>
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2 class="panel__title">Understanding the Result</h2>
+
+                <p class="panel__hint">
+                    The prediction will be generated using the information submitted
+                    to the machine learning model.
+                </p>
+
+                <div class="probability-chart" id="probability-chart" hidden>
+                    <div class="patient-summary" id="patient-summary" hidden>
+
+    <h3>Submitted Patient Information</h3>
+
+    <div class="summary-grid">
+
+        <div>
+            <span>Age</span>
+            <strong id="summary-age">--</strong>
+        </div>
+
+        <div>
+            <span>Sex</span>
+            <strong id="summary-sex">--</strong>
+        </div>
+
+        <div>
+            <span>BMI</span>
+            <strong id="summary-bmi">--</strong>
+        </div>
+
+        <div>
+            <span>Fasting Glucose</span>
+            <strong id="summary-glucose">--</strong>
+        </div>
+
+        <div>
+            <span>HbA1c</span>
+            <strong id="summary-hba1c">--</strong>
+        </div>
+
+        <div>
+            <span>Systolic BP</span>
+            <strong id="summary-systolic">--</strong>
+        </div>
+
+        <div>
+            <span>Diastolic BP</span>
+            <strong id="summary-diastolic">--</strong>
+        </div>
+
+        <div>
+            <span>Physical Activity</span>
+            <strong id="summary-activity">--</strong>
+        </div>
+
+        <div>
+            <span>Family History</span>
+            <strong id="summary-family">--</strong>
+        </div>
+
+        <div>
+            <span>Smoking Status</span>
+            <strong id="summary-smoking">--</strong>
+        </div>
+
+    </div>
+
+</div>
+
+    <div class="chart-row">
+        <div class="chart-label">
+            <span>Model estimates Yes</span>
+            <strong id="yes-percent">0%</strong>
+        </div>
+
+        <div class="chart-track">
+            <span id="yes-bar"></span>
+        </div>
+    </div>
+
+    <div class="chart-row">
+        <div class="chart-label">
+            <span>Model estimates No</span>
+            <strong id="no-percent">0%</strong>
+        </div>
+
+        <div class="chart-track">
+            <span id="no-bar"></span>
+        </div>
+    </div>
+
+</div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2 class="panel__title">Model Performance</h2>
+
+                <p class="panel__hint">
+                    Performance on 100 test records that were not used during training.
+                </p>
+
+                <dl class="stats">
+
+                    <div>
+                        <dt>Diabetes cases identified</dt>
+                        <dd>17/23</dd>
+                    </div>
+
+                    <div>
+                        <dt>Overall accuracy</dt>
+                        <dd>74%</dd>
+                    </div>
+
+                    <div>
+                        <dt>Healthy patients incorrectly flagged</dt>
+                        <dd>20/77</dd>
+                    </div>
+
+                </dl>
+
+                <p class="note">
+                    The model can make incorrect predictions. A positive prediction
+                    does not mean someone has diabetes. Clinical assessment and
+                    laboratory testing are necessary.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="disclaimer">
+        Student project for educational purposes only. This is not a medical
+        diagnostic tool and cannot diagnose diabetes. The model has not been
+        clinically validated.
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
